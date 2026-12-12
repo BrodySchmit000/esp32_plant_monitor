@@ -73,7 +73,7 @@ My readings: about 2350 in open air and about 500 with the sensor tip in water. 
 
 While testing the ADC pin, I used a potentiometer as a stand-in for the sensor and touched a jumper from the pin to 3V3. That created a near short across part of the pot, and it overheated and smoked. I unplugged everything, traced the cause, and changed my test procedure so the pin is only ever connected to a sensor signal line.
 
-Other lessons: Other lessons: I applied what I learned in my Introduction to Electronics class about switching a motor with a MOSFET and a flyback diode. I also found that the pump needs its own supply with a shared ground, and that breadboard rail labels can't be trusted until you check what they're actually wired to.
+Other lessons: I applied what I learned in my Introduction to Electronics class about switching a motor with a MOSFET and a flyback diode. I also found that the pump needs its own supply with a shared ground, and that breadboard rail labels can't be trusted until you check what they're actually wired to.
 
 ## Notes
 
