@@ -1,17 +1,27 @@
-# esp32_plant_monitor
-Automatic plant monitor that detects moisture in the soil, then evaluates if the plant needs water. If the plant needs water, it will send a message to the user via Telegram and automatically water the plant using the ESP32 and the IRLZ44N MOSFET transistor to send signals to the water pump.
+# ESP32 Plant Monitor
 
-## Demo
+A soil-moisture monitor built on an ESP32. It reads a capacitive soil sensor, converts the reading to a moisture percentage, and sends a Telegram alert over WiFi when the plant is dry. A MOSFET-switched pump circuit for automatic watering is prototyped and being upgraded.
 
-[Link to demo video (youtube)]
+## Project status
 
-[Finished build photo]
+**Working and tested:**
+- Capacitive sensor readings, averaged to reduce noise
+- Two-point calibration (dry and wet) converted to a moisture percentage
+- LED indicator and Telegram alerts over WiFi
+
+**In progress:**
+- **Automatic watering.** The pump circuit (IRLZ44N MOSFET, flyback diode, separate 5V supply) is built, and the control code is included, but it is not yet validated end to end. During testing, the 5V supply measured unstable (fluctuating between about 0V and 5V on a multimeter), so I suspect the USB cable is faulty due to a bit of water I spilled, and have ordered a replacement. I am also moving from a small submersible pump, which could not lift water to the plant, to a peristaltic pump. (changing to the peristaltic pump will require a solderer)
+- **Circuit simulation in Multisim** of the pump switching stage, including the effect of the flyback diode.
+
+<!-- [Link to demo video (youtube)] -->
+
+<!-- [Finished build photo] -->
 
 ## How it works
 
 1. A capacitive soil moisture sensor is read on an ESP32 analog pin and converted to a 0-100% moisture value using two calibration points (dry and wet).
 2. When moisture drops below a threshold, an LED turns on and a Telegram message is sent. Only one alert is sent per dry spell, and the alert re-arms once the soil recovers.
-3. The ESP32 switches a 5V pump through an IRLZ44N MOSFET, runs it for 3 seconds, then waits a minute for the water to soak in before it can run again.
+3. The code is written to switch a 5V pump through an IRLZ44N MOSFET for 3 seconds, then wait before watering again. This stage is still being validated (see Project status).
 
 ## Hardware
 
@@ -21,11 +31,11 @@ Automatic plant monitor that detects moisture in the soil, then evaluates if the
 | Capacitive soil moisture sensor v1.2             | Capacitive, not resistive, so it doesn't corrode      |
 | IRLZ44N logic-level N-channel MOSFET             | Switches the pump. An IRFZ44N will not work from 3.3V |
 | 1N4007 diode                                     | Flyback protection across the pump                    |
-| 5V mini submersible pump (3W)                    | Draws about 600 mA                                    |
+| 5V pump (prototyping)                            | Upgrade to peristaltic pump planned                   |
 | 5V USB charger and USB-A screw-terminal breakout | Powers the pump separately from the ESP32             |
 | LED, 220 ohm resistor                            | Dry indicator                                         |
 | 220 ohm and 10k ohm resistors                    | MOSFET gate resistor and pull-down                    |
-| Breadboard and jumper wires                      |                                                       |
+| Breadboard and jumper wires                      | upgrade to soldered or PCB planned                    |
 
 ## Wiring
 
@@ -39,13 +49,13 @@ Automatic plant monitor that detects moisture in the soil, then evaluates if the
 | MOSFET gate         | 10k ohm resistor to GND (keeps the pump off during boot) |
 | MOSFET source       | GND                                                      |
 | MOSFET drain        | Pump negative wire                                       |
-| Pump positive wire  | +5V from the external USB supply                         |
+| Pump positive wire (prototyping)  | +5V from the external USB supply                         |
 | 1N4007 diode        | Across the pump, striped end toward +5V                  |
 | External supply GND | Same GND as the ESP32 (shared ground is required)        |
 
-The pump runs from its own 5V supply, not from the ESP32. Never connect the +5V of the external supply to the ESP32's own 5V pin.
+The pump runs from its own 5V supply, not from the ESP32.
 
-[Digital schematic of circuit]
+<!-- [Digital schematic of circuit] -->
 
 ## Setup
 
@@ -73,7 +83,16 @@ My readings: about 2350 in open air and about 500 with the sensor tip in water. 
 
 While testing the ADC pin, I used a potentiometer as a stand-in for the sensor and touched a jumper from the pin to 3V3. That created a near short across part of the pot, and it overheated and smoked. I unplugged everything, traced the cause, and changed my test procedure so the pin is only ever connected to a sensor signal line.
 
-Other lessons: I applied what I learned in my Introduction to Electronics class about switching a motor with a MOSFET and a flyback diode. I also found that the pump needs its own supply with a shared ground, and that breadboard rail labels can't be trusted until you check what they're actually wired to.
+Other lessons: I applied what I learned in my Introduction to Electronics class about switching a motor with a MOSFET and a flyback diode. I also found that the pump needs its own supply with a shared ground, and that breadboard rail labels can't be trusted until you check what they're actually wired to. 
+
+When the pump would not run reliably, I measured the supply with a multimeter instead of guessing, and found the 5V rail was fluctuating. I have ordered a replacement cable and will retest under load before calling the pump stage finished.
+
+## Future work
+
+- Confirm stable 5V supply under load and validate the pump stage
+- Peristaltic pump with a gravity-fed or lifted reservoir
+- Multisim simulation of the MOSFET switch and flyback diode
+- Move from a breadboard to a soldered build
 
 ## Notes
 
