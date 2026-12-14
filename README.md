@@ -31,7 +31,7 @@ Link to full demonstration: https://www.youtube.com/watch?v=pLrmeVThD_E&t=1s
 | Capacitive soil moisture sensor v1.2             | Capacitive, not resistive, so it doesn't corrode      |
 | IRLZ44N logic-level N-channel MOSFET             | Switches the pump. An IRFZ44N will not work from 3.3V |
 | 1N4007 diode                                     | Flyback protection across the pump                    |
-| 5V pump (prototyping)                            | Upgrade to peristaltic pump planned                   |
+| 5V pump                                          | Upgrade to peristaltic pump planned                   |
 | 5V USB charger and USB-A screw-terminal breakout | Powers the pump separately from the ESP32             |
 | LED, 220 ohm resistor                            | Dry indicator                                         |
 | 220 ohm and 10k ohm resistors                    | MOSFET gate resistor and pull-down                    |
@@ -49,7 +49,7 @@ Link to full demonstration: https://www.youtube.com/watch?v=pLrmeVThD_E&t=1s
 | MOSFET gate         | 10k ohm resistor to GND (keeps the pump off during boot) |
 | MOSFET source       | GND                                                      |
 | MOSFET drain        | Pump negative wire                                       |
-| Pump positive wire (prototyping)  | +5V from the external USB supply                         |
+| Pump positive wire  | +5V from the external USB supply                         |
 | 1N4007 diode        | Across the pump, striped end toward +5V                  |
 | External supply GND | Same GND as the ESP32 (shared ground is required)        |
 
@@ -85,11 +85,10 @@ While testing the ADC pin, I used a potentiometer as a stand-in for the sensor a
 
 Other lessons: I applied what I learned in my Introduction to Electronics class about switching a motor with a MOSFET and a flyback diode. I also found that the pump needs its own supply with a shared ground, and that breadboard rail labels can't be trusted until you check what they're actually wired to. 
 
-When the pump would not run reliably, I measured the supply with a multimeter instead of guessing, and found the 5V rail was fluctuating. I have ordered a replacement cable and will retest under load before calling the pump stage finished.
+When the pump would not run reliably, I measured the supply with a multimeter instead of guessing, and found the 5V rail was fluctuating. I ordered a replacement cable and retested under load before calling the pump stage finished.
 
 ## Future work
 
-- Confirm stable 5V supply under load and validate the pump stage
 - Peristaltic pump with a gravity-fed or lifted reservoir
 - Multisim simulation of the MOSFET switch and flyback diode
 - Move from a breadboard to a soldered build
