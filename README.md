@@ -13,9 +13,9 @@ A soil-moisture monitor built on an ESP32. It reads a capacitive soil sensor, co
 - **Automatic watering.** The pump circuit (IRLZ44N MOSFET, flyback diode, separate 5V supply) is built, and the control code is included, but it is not yet validated end to end. During testing, the 5V supply measured unstable (fluctuating between about 0V and 5V on a multimeter), so I suspect the USB cable is faulty due to a bit of water I spilled, and have ordered a replacement. I am also moving from a small submersible pump, which could not lift water to the plant, to a peristaltic pump. (changing to the peristaltic pump will require a solderer)
 - **Circuit simulation in Multisim** of the pump switching stage, including the effect of the flyback diode.
 
-<!-- [Link to demo video (youtube)] -->
+Link to full demonstration: https://www.youtube.com/watch?v=pLrmeVThD_E&t=1s
 
-<!-- [Finished build photo] -->
+<img width="5712" height="4284" alt="Full Build Photo" src="https://github.com/user-attachments/assets/6ad962b1-1dbf-47db-8922-46974defc9b2" />
 
 ## How it works
 
