@@ -62,7 +62,7 @@ The pump runs from its own 5V supply, not from the ESP32.
 
 1. Install the [Arduino IDE](https://www.arduino.cc/en/software) and add ESP32 support (Boards Manager, search "esp32" by Espressif).
 2. Create a Telegram bot with @BotFather and copy the bot token. Message your new bot once, then open `https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates` in a browser (replace `<YOUR_TOKEN>` with your token, without the angle brackets) to find your chat ID.
-3. Copy `secrets.example.h` to a new file named `secrets.h` in the same folder and fill in your WiFi name, WiFi password, bot token, and chat ID. The ESP32 needs a **2.4 GHz** network. `secrets.h` is listed in `.gitignore`, so it is never uploaded.
+3. Copy `secrets_example.h` to a new file named `secrets.h` in the same folder and fill in your WiFi name, WiFi password, bot token, and chat ID. The ESP32 needs a **2.4 GHz** network. `secrets.h` is listed in `.gitignore`, so it is never uploaded.
 4. Put `Plant_Monitor.ino` in a folder named `Plant_Monitor`, open it in the Arduino IDE, select **ESP32 Wrover Module**, and upload.
 5. Open the Serial Monitor at 115200 baud to see readings.
 
