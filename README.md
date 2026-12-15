@@ -55,7 +55,9 @@ Link to full demonstration: https://www.youtube.com/watch?v=pLrmeVThD_E&t=1s
 
 The pump runs from its own 5V supply, not from the ESP32.
 
-<!-- [Digital schematic of circuit] -->
+
+<img width="2481" height="1754" alt="Plant_Monitor_Schematic" src="https://github.com/user-attachments/assets/e1c24471-a244-4023-bbb5-12f6cccbcb45" />
+
 
 ## Setup
 
